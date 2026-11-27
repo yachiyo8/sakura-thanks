@@ -4,3 +4,4 @@ yarn.lock
 .env
 users.htpasswd
 .DS_Store
+design/
