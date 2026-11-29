@@ -133,9 +133,9 @@ async function loadMessagesFromServer() {
     const dbMessages = await response.json();
 
     // DBの各レコードに8桁の formattedID を付与
-    const formattedDbMessages = dbMessages.map((item) => ({
+    const formattedDbMessages = dbMessages.map((item, index) => ({
       ...item,
-      formattedID: formatCount(item.id),
+      formattedID: formatCount(index + 1),
     }));
 
     allMessages = [...initialMessages, ...formattedDbMessages];
