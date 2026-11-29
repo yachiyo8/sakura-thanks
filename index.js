@@ -1,9 +1,16 @@
 'use strict';
 const http = require('node:http');
+const auth = require('http-auth');
 const router = require('./lib/router');
 
+// Basic認証の設定（環境変数または users.htpasswd を利用）
+const basic = auth.basic({
+  realm: 'Admin Area',
+  file: './users.htpasswd'
+});
+
 const server = http.createServer((req, res) => {
-  if (req.url.startsWith('/admin')) {
+  if (req.url.startsWith('/admin') || req.url.startsWith('/api/admin')) {
     basic.check((req, res) => {
       router.route(req, res);
     })(req, res);

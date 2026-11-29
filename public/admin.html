@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 検索結果に載せない設定 -->
+  <meta name="robots" content="noindex" />
+  <!-- ファビコン・マニフェスト設定 -->
+  <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="./images/apple-touch-icon.png">
+  <link rel="manifest" href="./images/site.webmanifest">
+  <!-- web fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+  <!-- css -->
+  <link rel="stylesheet" href="style.css">
+  <title>ありがとうの花</title>
+</head>
+<body>
+  <!-- admin mode ヘッダー -->
+  <header class="admin-bar">admin mode</header>
+  <div class="container">
+
+    <!-- List View（メッセージ一覧画面） -->
+    <div id="list-view" class="list-view-container">
+      <h2 class="list-title">みんなのメッセージ</h2>
+      <!-- メッセージカードがここに動的生成される -->
+      <div id="message-card-container"></div>
+      <!-- トップにもどるボタン -->
+      <div class="btn-back-wrapper">
+        <button type="button" class="btn btn-top" id="btn-back-top">トップにもどる</button>
+      </div>
+    </div>
+
+    <!-- 削除確認ポップアップ（背景クリックガード付き） -->
+    <div id="delete-confirm" class="confirm-overlay">
+      <div class="confirm-box usage-card">
+        <div class="confirm-header">
+          <h2 class="usage-title">CONFIRM</h2>
+          <p class="usage-text">削除しますか？</p>
+        </div>
+        <div class="confirm-buttons">
+          <button type="button" class="btn btn-submit" id="btn-confirm-yes">YES</button>
+          <button type="button" class="btn" id="btn-confirm-cancel">CANCEL</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>

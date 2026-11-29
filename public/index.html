@@ -69,7 +69,7 @@
     <div class="fade-in-target" id="usage-form-section">
       <!-- 使い方 -->
       <section class="usage-card">
-        <h2 class="usage-title">使い方</h2>
+        <h2 class="usage-title">HOW TO USE</h2>
         <p class="usage-text">
           どこかにいる同級生へ向けて匿名で「ありがとう」の気持ちを届けてみませんか？<br>
           あなたのメッセージが花を咲かせます。<br>
@@ -78,8 +78,10 @@
       </section>
       <!-- 入力フォーム -->
       <form class="message-form">
-        <textarea class="message-textarea" maxlength="100" placeholder="ここにメッセージを入れます。メッセージは100文字までだよ。まだ実装してないから入力しないでね。"></textarea>
-        <button type="submit" class="btn btn-submit">メッセージを投稿する</button>
+        <textarea class="message-textarea" novalidate placeholder="ここにメッセージを入れます。
+最大文字数は100文字です。この文章はダミーです。文字の大きさ、量、字間、行間等を確認するために入れています。この文章の文字量が100文字です。素敵なメッセージをどうぞ。"></textarea>
+        <div class="char-counter">0 / 100</div>
+        <button type="submit" class="btn btn-submit">SEND ME</button>
       </form>
     </div>
     <!-- メッセージカウンター -->

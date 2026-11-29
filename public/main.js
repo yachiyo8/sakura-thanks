@@ -204,12 +204,26 @@ document.addEventListener("DOMContentLoaded", async () => {
     typeWriter(titleEl, "ありがとうの花", 150);
   }
 
-  // --- 7. 投稿フォームの送信処理（API連携） ---
+// --- 7. 投稿フォームの送信処理（API連携） ---
   const messageForm = document.querySelector(".message-form");
   const usageFormSection = document.getElementById("usage-form-section");
   const textarea = messageForm ? messageForm.querySelector("textarea") : null;
+  const charCounter = messageForm ? messageForm.querySelector(".char-counter") : null;
+  const submitBtn = messageForm ? messageForm.querySelector('button[type="submit"]') : null;
+  const MAX_LENGTH = 100;
 
   if (messageForm && textarea) {
+    // ① 入力・コピペ時のリアルタイム文字数カウントと制御
+    textarea.addEventListener("input", () => {
+      const currentLength = textarea.value.length;
+
+      if (charCounter) {
+        charCounter.textContent = `${currentLength} / ${MAX_LENGTH}`;
+        charCounter.classList.toggle("is-over", currentLength > MAX_LENGTH);
+      }
+    });
+
+    // ② 送信ボタン押下時の処理
     messageForm.addEventListener("submit", async (e) => {
       e.preventDefault();
 
@@ -219,7 +233,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
       }
 
-      const submitBtn = messageForm.querySelector('button[type="submit"]');
+      if (text.length > MAX_LENGTH) {
+        alert(`メッセージは${MAX_LENGTH}文字以内で入力してね🐰（現在 ${text.length} 文字）`);
+        return;
+      }
+
       if (submitBtn) submitBtn.disabled = true;
 
       try {
@@ -258,8 +276,12 @@ document.addEventListener("DOMContentLoaded", async () => {
           messageEl.textContent = newMessage.message;
         }
 
-        // 入力欄をクリアし、フォームエリアをフェードアウト非表示にする
+        // 入力欄と文字数カウンターをクリアし、フォームエリアをフェードアウト非表示にする
         messageForm.reset();
+        if (charCounter) {
+          charCounter.textContent = `0 / ${MAX_LENGTH}`;
+          charCounter.classList.remove("is-over");
+        }
         if (usageFormSection) {
           usageFormSection.classList.remove("is-visible");
         }
@@ -267,7 +289,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         console.error("Submit error:", error);
         alert("通信エラーが発生しました。もう一度お試しください。");
       } finally {
-        if (submitBtn) submitBtn.disabled = false;
+        // 通信が終わったらボタンを再び押せる状態に戻す
+        if (submitBtn) {
+          submitBtn.disabled = false;
+        }
       }
     });
   }
